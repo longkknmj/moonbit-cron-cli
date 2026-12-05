@@ -5,7 +5,7 @@ name = "longkknmj/moonbit-cron-cli"
 
 version = "0.1.0"
 
-readme = "README.mbt.md"
+readme = "README.md"
 
 repository = "https://github.com/longkknmj/moonbit-cron-cli"
 

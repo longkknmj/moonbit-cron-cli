@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install MoonBit toolchain
+        run: curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+
+      - name: Check, format and test
+        run: |
+          export PATH="$HOME/.moon/bin:$PATH"
+          moon version
+          moon check --deny-warn
+          moon fmt --check
+          moon test
+
+      - name: Build native CLI
+        run: |
+          export PATH="$HOME/.moon/bin:$PATH"
+          moon build --target native cmd/main
+          ./_build/native/debug/build/cmd/main/main.exe "0 0 * * *" --from "2026-12-05 10:30" --count 1
