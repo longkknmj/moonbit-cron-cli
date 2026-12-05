@@ -1,5 +1,6 @@
-// import {
-//   "username/moonbit-cron-cli" @lib,
-// }
+import {
+  "longkknmj/moonbit-cron-cli" @lib,
+  "moonbitlang/core/env",
+}
 
 pkgtype(kind: "executable")
