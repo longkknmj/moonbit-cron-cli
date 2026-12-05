@@ -14,13 +14,21 @@ pub fn days_from_civil(Int32, Int32, Int32) -> Int32
 
 pub fn days_in_month(Int32, Int32) -> Int32
 
+pub fn describe(Cron) -> String
+
 pub fn format_datetime(DateTime) -> String
 
 pub fn is_leap_year(Int32) -> Bool
 
+pub fn matches(Cron, DateTime) -> Bool
+
 pub fn minutes_since_epoch(DateTime) -> Int64
 
 pub fn new_datetime(Int32, Int32, Int32, Int32, Int32) -> DateTime
+
+pub fn next_runs(Cron, Int64, Int32) -> Array[Int64]
+
+pub fn parse(String) -> Result[Cron, String]
 
 pub fn parse_datetime(String) -> Result[DateTime, String]
 
@@ -29,6 +37,17 @@ pub fn weekday_name(Int32) -> String
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub struct Cron {
+  minutes : Array[Bool]
+  hours : Array[Bool]
+  days_of_month : Array[Bool]
+  months : Array[Bool]
+  days_of_week : Array[Bool]
+  dom_star : Bool
+  dow_star : Bool
+}
+
 #derive(Eq, @debug.Debug)
 pub struct DateTime {
   year : Int32
