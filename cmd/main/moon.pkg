@@ -1,0 +1,5 @@
+// import {
+//   "username/moonbit-cron-cli" @lib,
+// }
+
+pkgtype(kind: "executable")
